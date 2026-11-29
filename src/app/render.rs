@@ -1,6 +1,7 @@
 use crate::{
-    app::{self, App, time_now},
+    app::{self, App},
     error::AppError,
+    utils::time_now,
 };
 
 use crossterm::terminal;

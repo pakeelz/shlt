@@ -122,6 +122,7 @@ impl App {
         while !self.exit {
             match &self.state {
                 AppState::Response(shalat) => {
+                    utils::next_pray_notify(&shalat)?;
                     self.set_data_shalat(shalat.clone());
                     self.render_response(terminal)?
                 }
@@ -168,6 +169,7 @@ impl App {
                             if self.state == AppState::UpdatingConfig {
                                 storage::write_config(&shalat)?;
                             }
+                            utils::next_pray_notify(&shalat)?;
 
                             self.state = AppState::Response(shalat);
                             self.mode = Mode::Result;
@@ -330,10 +332,4 @@ impl App {
         }
         Ok(())
     }
-}
-
-// IU
-fn time_now() -> usize {
-    let local = chrono::Local::now().format("%d").to_string();
-    local.parse().unwrap()
 }
