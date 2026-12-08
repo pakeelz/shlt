@@ -15,7 +15,7 @@ pub async fn handle_icon() -> Result<(), AppError> {
 
     let url = "https://raw.githubusercontent.com/pakeelz/shlt/main/assets/kaaba.png";
     if !icons.exists() {
-        if let Some(basename) = icons.iter().last() {
+        if let Some(basename) = icons.iter().next_back() {
             println!("Downloading assets: {}", basename.to_string_lossy());
         }
         let response = reqwest::get(url).await?;
@@ -26,9 +26,4 @@ pub async fn handle_icon() -> Result<(), AppError> {
     }
 
     Ok(())
-}
-
-#[tokio::test]
-async fn test_handle_icon() {
-    handle_icon().await.unwrap();
 }

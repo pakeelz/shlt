@@ -86,7 +86,8 @@ impl App {
                 frame.render_widget(header, top);
                 frame.render_widget(content, main);
                 frame.render_widget(fot, fotter);
-                if let Ok(_) = self.handle_message(frame) {}
+                let _ = self.handle_message(frame).is_ok();
+                // if let Ok(_) = self.handle_message(frame) {}
             })?;
         } else {
             return Err(AppError::Other("UnkwonError".to_string()));
@@ -189,7 +190,7 @@ impl App {
                 .end_symbol(Some("-"));
 
             let mut scrollbar_state = ScrollbarState::new(items.len())
-                .position(self.province_state.selected().unwrap_or_else(|| 0));
+                .position(self.province_state.selected().unwrap_or_default());
 
             app::utils::background_color(frame, Color::from_u32(0xff1e2326));
             frame.render_stateful_widget(list, bottom, &mut self.province_state);
@@ -234,7 +235,7 @@ impl App {
                 .constraints([Constraint::Length(3), Constraint::Fill(1)])
                 .areas(rect);
 
-            let data = &self.kabkota_items.clone().unwrap_or_else(|| Vec::new());
+            let data = &self.kabkota_items.clone().unwrap_or_default();
 
             let items = match &self.kabkota_items_filter {
                 Some(filtered_data) => &filtered_data
@@ -264,7 +265,7 @@ impl App {
             let scrollbar = Scrollbar::new(ratatui::widgets::ScrollbarOrientation::VerticalRight);
 
             let mut scrollbar_state = ScrollbarState::new(items.len())
-                .position(self.province_state.selected().unwrap_or_else(|| 0));
+                .position(self.province_state.selected().unwrap_or_default());
 
             app::utils::background_color(frame, Color::from_u32(0xff1e2326));
             frame.render_stateful_widget(list, bottom, &mut self.province_state);

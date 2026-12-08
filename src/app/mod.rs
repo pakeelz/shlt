@@ -122,7 +122,7 @@ impl App {
         while !self.exit {
             match &self.state {
                 AppState::Response(shalat) => {
-                    utils::next_pray_notify(&shalat)?;
+                    utils::next_pray_notify(shalat)?;
                     self.set_data_shalat(shalat.clone());
                     self.render_response(terminal)?
                 }
@@ -159,6 +159,7 @@ impl App {
                 || self.state == AppState::UpdatingConfig => {
                     self.tick += 1;
                 }
+                // Jika ada message maka akan hilang setelah 1.5 detik
                 _ = tokio::time::sleep(Duration::from_millis(1500)), if self.message.is_some() => {
                     self.message = None;
                 }
@@ -169,7 +170,6 @@ impl App {
                             if self.state == AppState::UpdatingConfig {
                                 storage::write_config(&shalat)?;
                             }
-                            utils::next_pray_notify(&shalat)?;
 
                             self.state = AppState::Response(shalat);
                             self.mode = Mode::Result;
@@ -277,14 +277,12 @@ impl App {
                                         let filtered_data = if self.state == AppState::ProvinceFilter {
                                             &self.province_items
                                             .iter()
-                                            .filter(|&f| f.to_lowercase().contains(&buffer.to_lowercase()))
-                                            .map(|f| f.clone())
+                                            .filter(|&f| f.to_lowercase().contains(&buffer.to_lowercase())).cloned()
                                             .collect::<Vec<String>>()
                                         } else {
-                                            &self.kabkota_items.clone().unwrap_or_else(|| Vec::new())
+                                            &self.kabkota_items.clone().unwrap_or_default()
                                             .iter()
-                                            .filter(|&f| f.to_lowercase().contains(&buffer.to_lowercase()))
-                                            .map(|f| f.clone())
+                                            .filter(|&f| f.to_lowercase().contains(&buffer.to_lowercase())).cloned()
                                             .collect::<Vec<String>>()
                                         };
 
@@ -305,14 +303,12 @@ impl App {
                                         let filtered_data = if self.state == AppState::ProvinceFilter {
                                             &self.province_items
                                             .iter()
-                                            .filter(|&f| f.to_lowercase().contains(&buffer.to_lowercase()))
-                                            .map(|f| f.clone())
+                                            .filter(|&f| f.to_lowercase().contains(&buffer.to_lowercase())).cloned()
                                             .collect::<Vec<String>>()
                                         } else {
-                                            &self.kabkota_items.clone().unwrap_or_else(|| Vec::new())
+                                            &self.kabkota_items.clone().unwrap_or_default()
                                             .iter()
-                                            .filter(|&f| f.to_lowercase().contains(&buffer.to_lowercase()))
-                                            .map(|f| f.clone())
+                                            .filter(|&f| f.to_lowercase().contains(&buffer.to_lowercase())).cloned()
                                             .collect::<Vec<String>>()
                                         };
 

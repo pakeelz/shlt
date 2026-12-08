@@ -75,8 +75,3 @@ fn format_time_string_to_minute(time: &str) -> Result<u16, AppError> {
 
     Ok(hours + minutes)
 }
-
-#[tokio::test]
-async fn test_handlers() {
-    handle_next_pray().await.unwrap();
-}

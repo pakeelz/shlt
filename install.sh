@@ -39,7 +39,7 @@ rm -rf "$TMP_DIR"
 TMP_DIR=$(mktemp -d)
 SHARE_DIR="$HOME/.local/share/shlt"
 
-mkdir -p $SHARE_DIR
+mkdir -p "$SHARE_DIR"
 curl -o "$TMP_DIR/shlt.png" https://raw.githubusercontent.com/pakeelz/shlt/main/assets/kaaba.png
 
 mv "$TMP_DIR/shlt.png" "$SHARE_DIR/shlt.png"
@@ -53,7 +53,7 @@ mkdir -p "$applicationsDir"
 
 shltApp="$applicationsDir/shlt.desktop"
 
-cat <<EOF >$shltApp
+cat <<EOF >"$shltApp"
 [Desktop Entry]
 Type=Application
 Name=Shlt

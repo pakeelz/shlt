@@ -17,6 +17,6 @@ pub fn notify_send(message: &str) {
         .spawn()
     {
         println!("{:?}", icon_path);
-        eprintln!("Error: {}", e.to_string());
+        eprintln!("Error: {}", e);
     }
 }
