@@ -28,6 +28,7 @@
 
         buildInputs = with pkgs; [
           openssl
+          aws-lc
         ];
 
         postInstall = ''
