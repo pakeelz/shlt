@@ -14,7 +14,7 @@
     {
       packages.${system}.default = pkgs.rustPlatform.buildRustPackage {
         pname = "shlt";
-        version = "1.0.6";
+        version = "1.0.7";
         src = ./.;
 
         cargoLock = {
