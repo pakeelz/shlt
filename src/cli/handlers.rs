@@ -3,7 +3,7 @@ use crate::error::AppError;
 use crate::storage::{self};
 use crate::{api, notify, utils};
 
-pub async fn handle_next_pray() -> Result<(), AppError> {
+pub async fn handle_next_pray(is_no_notify: bool) -> Result<(), AppError> {
     let mut schedule = storage::read_config()?;
     if storage::need_update()? {
         let res = api::get_jadwal_sholat(&schedule.province, &schedule.kabkota).await?;
@@ -14,11 +14,11 @@ pub async fn handle_next_pray() -> Result<(), AppError> {
     let day_now = utils::time_now();
     let jadwal = &schedule.data[day_now - 1];
 
-    check_next_pray(jadwal)?;
+    check_next_pray(jadwal, is_no_notify)?;
     Ok(())
 }
 
-fn check_next_pray(jadwal: &Jadwal) -> Result<(), AppError> {
+fn check_next_pray(jadwal: &Jadwal, is_no_notify: bool) -> Result<(), AppError> {
     let now = format_time_string_to_minute(&utils::now())?;
     let subuh = format_time_string_to_minute(&jadwal.subuh)?;
     let dzuhur = format_time_string_to_minute(&jadwal.dzuhur)?;
@@ -41,7 +41,9 @@ fn check_next_pray(jadwal: &Jadwal) -> Result<(), AppError> {
             println!("{}: {}", desc, jadwal);
         } else {
             let message = format!("{} in {} minutes", desc, difference);
-            notify::notify_send(&message);
+            if !is_no_notify {
+                notify::notify_send(&message);
+            }
             println!("{}", message);
         }
     };
