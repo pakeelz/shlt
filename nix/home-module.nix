@@ -11,7 +11,9 @@ in
 {
   options.programs.shlt = {
     enable = lib.mkEnableOption "Schedule Pray for Indonesia";
-    systemd = lib.mkEnableOption "a systemd user service for shlt";
+    systemd = {
+      enable = lib.mkEnableOption "a systemd user service for shlt";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -56,30 +58,5 @@ in
         };
       }
     );
-    # systemd.user.services.shlt = lib.mkIf cfg.systemd.enable {
-    #   Unit = {
-    #     Description = "Shlt - Prayer Schedule Notifier";
-    #     After = [ "graphical-session.target" ];
-    #   };
-    #   Service = {
-    #     Type = "oneshot";
-    #     ExecStart = "${shltChecker}/bin/shlt_checker";
-    #   };
-    # };
-    # systemd.user.timers.shlt = lib.mkIf cfg.systemd.enable {
-    #   Unit = {
-    #     Description = "Check schedule prayer every 2 minutes";
-    #   };
-    #
-    #   Timer = {
-    #     OnBootSec = "1m";
-    #     OnUnitActiveSec = "2m";
-    #     Persistent = true;
-    #   };
-    #
-    #   Install = {
-    #     WantedBy = [ "timers.target" ];
-    #   };
-    # };
   };
 }
